@@ -55,34 +55,34 @@ emit:
 	addi $t8, $t8, 4         # tang con tro len 1 lenh
 	sw   $t8, code_ptr       # luu lai con tro vao o nho tiep theo cua vung code
 	jr   $ra
-#gen_const: Sinh l?nh n?p h?ng n vào TR(d), r?i t?ng d. Input: $a0 = n
+#gen_const: Sinh lenh nap hang n vào TR(d), roi tang d. Input: $a0 = n
 gen_const:
 	addi $sp, $sp, -4
 	sw   $ra, 0($sp)
 	move $a3, $a0                      # immediate = n
-	lw   $t8, reg_d 		#l?y giá tr? d
+	lw   $t8, reg_d 		#lay gia tri d
 	li   $t9, 15
 	sub  $a2, $t9, $t8                 # rt = TR(d) = 15 - d
-	li   $a0, 8                        # N?p h?ng n vào b?ng l?nh addi TR(d), $zero, n 
+	li   $a0, 8                        # Nap hang n vao bang lenh addi TR(d), $zero, n 
 	li   $a1, 0                        # rs = $zero
 	jal  enc_i
 	move $a0, $v0
-	jal  emit			# vi?t mã máy l?nh addi vào vùng code
+	jal  emit			# viet ma may lenh addi vào vùng code
 	lw   $t8, reg_d
 	addi $t8, $t8, 1                   # d++
 	sw   $t8, reg_d
 	lw   $ra, 0($sp)
 	addi $sp, $sp, 4
 	jr   $ra
-#gen_var: Sinh l?nh n?p bi?n th? k t? m?ng vars vào TR(d), r?i t?ng d. Input: $a0 = k. dùng l?nh lw TR(d), 4k($a0). 
-# ?o?n mã hex sinh ra trong vùng code là cho tr??ng h?p gi? ??nh $a0 ch?a m?ng vars
+#gen_var: Sinh lenh nap bien thu k tu mang vars vào TR(d), roi tang d. Input: $a0 = k. dùng lenh lw TR(d), 4k($a0). 
+#  mã hex sinh ra trong vùng code là cho truong hop  $a0 chua mang vars
 gen_var:
 	addi $sp, $sp, -4
 	sw   $ra, 0($sp)
 	move $a3, $a0 
 	sll $a3, $a3, 2 #immediate = n
 	li $a0, 35 #opcode lw
-	lw $t8, reg_d # l?y giá tr? d hi?n t?i
+	lw $t8, reg_d # lay gia tri d hien tai
 	li $t9, 15
 	sub $a2, $t9, $t8 #rt = TR(d)
 	li $a1, 4 # rs = $a0
@@ -100,11 +100,11 @@ gen_var:
 gen_op:
 	addi $sp, $sp, -4
 	sw   $ra, 0($sp)
-	li   $a3, 0x20                     # funct c?a l?nh add
+	li   $a3, 0x20                     # funct cua lenh add
 	beq  $a0, 43, op_go                # '+'
-	li   $a3, 0x22                     # funct c?a l?nh sub
+	li   $a3, 0x22                     # funct cua lenh sub
 	beq  $a0, 45, op_go                # '-'
-	li   $a3, 0x2A                     # funct c?a l?nh slt 
+	li   $a3, 0x2A                     # funct cua lenh slt 
 op_go:
 	lw   $t8, reg_d
 	li   $t9, 17
@@ -128,17 +128,17 @@ gen_end:
 	li   $a0, 43                       # op sw
 	li   $a1, 4                        # rs = $a0
 	li   $a2, 15                       # rt = TR(0) = $t7
-	jal  enc_i			#sinh mã hex cho l?nh sw TR(0), 4k($a0)
+	jal  enc_i			#sinh ma hex cho lenh sw TR(0), 4k($a0)
 	move $a0, $v0
 	jal  emit
-	li   $a0, 15                       # sinh l?nh add $v0, TR(0), $zero
+	li   $a0, 15                       # sinh lenh add $v0, TR(0), $zero
 	li   $a1, 0
 	li   $a2, 2
 	li   $a3, 0x20
 	jal  enc_r
 	move $a0, $v0
 	jal  emit
-	li   $a0, 31                       #sinh mã hex l?nh jr $ra
+	li   $a0, 31                       #sinh mã hex lenh jr $ra
 	li   $a1, 0
 	li   $a2, 0
 	li   $a3, 0x08
